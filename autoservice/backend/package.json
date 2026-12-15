@@ -1,0 +1,17 @@
+{
+  "name": "autoservice-backend",
+  "version": "1.0.0",
+  "description": "Автосервис — учёт клиентов, автомобилей, услуг, заказов, мастеров и запчастей (Вариант 1, ТРПО КП)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.12.0"
+  }
+}

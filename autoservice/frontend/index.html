@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Автосервис — автоматизация учёта заказ-нарядов</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ЭКРАН ВХОДА -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-card">
+      <div class="login-logo">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none">
+          <path d="M21 12a9 9 0 1 1-9-9" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M12 3a9 9 0 0 1 8.5 6" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="12" cy="12" r="3" stroke="#f59e0b" stroke-width="2.2"/>
+          <path d="M12 9V7M14.6 10.5l1.7-1M14.6 13.5l1.7 1M12 15v2M9.4 13.5l-1.7 1M9.4 10.5l-1.7-1" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <h1>Автосервис</h1>
+          <p>Система учёта заказ-нарядов</p>
+        </div>
+      </div>
+
+      <div class="login-tabs">
+        <button type="button" class="login-tab active" data-tab="login">Вход</button>
+        <button type="button" class="login-tab" data-tab="register">Регистрация</button>
+      </div>
+
+      <div id="login-form" class="login-form" autocomplete="off">
+        <label>Логин
+          <input id="login-username" name="login" type="text" placeholder="Например, admin" required>
+        </label>
+        <label>Пароль
+          <input id="login-password" name="password" type="password" placeholder="••••••••" required>
+        </label>
+        <div id="login-error" class="form-error" hidden></div>
+        <button type="button" id="login-submit" class="btn btn-primary btn-block">Войти в систему</button>
+        <div class="login-hint">
+          <b>Демо-доступы:</b><br>
+          admin / admin123 — администратор<br>
+          manager / manager123 — менеджер<br>
+          master / master123 — мастер
+        </div>
+      </div>
+
+      <div id="register-form" class="login-form" autocomplete="off" hidden>
+        <label>ФИО
+          <input id="reg-fullname" type="text" placeholder="Иванов Иван Иванович" required>
+        </label>
+        <label>Логин
+          <input id="reg-login" type="text" placeholder="Не короче 3 символов" required>
+        </label>
+        <label>Пароль
+          <input id="reg-password" type="password" placeholder="Не короче 6 символов" required>
+        </label>
+        <label>Роль
+          <select id="reg-role">
+            <option value="mechanic">Мастер</option>
+            <option value="manager">Менеджер сервиса</option>
+          </select>
+        </label>
+        <div id="register-error" class="form-error" hidden></div>
+        <button type="button" id="register-submit" class="btn btn-primary btn-block">Зарегистрироваться</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ -->
+  <div id="app" class="app" hidden>
+    <aside class="sidebar">
+      <div class="brand">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+          <path d="M21 12a9 9 0 1 1-9-9" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M12 3a9 9 0 0 1 8.5 6" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="12" cy="12" r="3" stroke="#f59e0b" stroke-width="2.2"/>
+        </svg>
+        <div>
+          <div class="brand-title">Автосервис</div>
+          <div class="brand-sub">учёт заказ-нарядов</div>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav">
+        <a href="#" class="nav-item" data-view="dashboard">
+          <span class="nav-ico">▦</span> Панель
+        </a>
+        <a href="#" class="nav-item" data-view="orders">
+          <span class="nav-ico">🗂</span> Заказы
+        </a>
+        <a href="#" class="nav-item" data-view="clients"><span class="nav-ico">👤</span> Клиенты</a>
+        <a href="#" class="nav-item" data-view="cars"><span class="nav-ico">🚗</span> Автомобили</a>
+        <a href="#" class="nav-item" data-view="services"><span class="nav-ico">🔧</span> Услуги</a>
+        <a href="#" class="nav-item" data-view="parts"><span class="nav-ico">⚙</span> Запчасти</a>
+        <a href="#" class="nav-item" data-view="masters"><span class="nav-ico">🧑‍🔧</span> Мастера</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div class="user-avatar" id="user-avatar">А</div>
+          <div class="user-info">
+            <div class="user-name" id="user-name">—</div>
+            <div class="user-role" id="user-role">—</div>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-block" id="logout-btn">Выйти</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2 id="page-title" class="page-title">Панель</h2>
+          <p id="page-subtitle" class="page-subtitle"></p>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-ghost" id="refresh-btn" title="Обновить данные">⟳</button>
+          <div id="alerts-wrap" class="alerts-wrap"></div>
+        </div>
+      </header>
+      <section id="view" class="view"></section>
+    </main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
